@@ -5,6 +5,9 @@ const CONFIG = {
   passPercent: 80,      // passing score
   // how many questions to draw from each category (sums to `questions`)
   quotas: { munchies: 5, greens: 2, burgers: 5, king: 2, sandwiches: 3, desserts: 2, soft: 1, bar: 5 },
+  // how likely each importance level is to be picked: 1 = central, 2 = medium, 3 = marginal
+  // (6 : 3 : 1 ≈ 60% central, 30% medium, 10% marginal)
+  levelWeights: { 1: 6, 2: 3, 3: 1 },
   // Google Apps Script web-app URL that writes results to the Google Sheet ('' = results are not sent)
   resultsUrl: '',
   menuUrl: 'https://michal-wigman.github.io/crave-menu/',
@@ -25,12 +28,27 @@ const show = (id) => ['start', 'quiz', 'result'].forEach((s) => { $(s).hidden = 
 let BANK = null, CATS = {};
 let state = null;
 
+// pick n questions from a pool: first choose a level by its weight (only levels with questions left),
+// then a random question of that level — so central questions dominate but every quiz differs
+function drawWeighted(pool, n) {
+  const left = shuffle(pool), out = [];
+  while (out.length < n && left.length) {
+    const levels = [...new Set(left.map((q) => q.level))];
+    const total = levels.reduce((s, l) => s + CONFIG.levelWeights[l], 0);
+    let r = Math.random() * total, level = levels[0];
+    for (const l of levels) { r -= CONFIG.levelWeights[l]; if (r < 0) { level = l; break; } }
+    const idx = left.findIndex((q) => q.level === level);
+    out.push(left.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
 // pick a balanced, random set of questions
 function draw() {
   const byCat = {};
   BANK.forEach((q) => (byCat[q.cat] = byCat[q.cat] || []).push(q));
   let picked = [];
-  for (const [cat, n] of Object.entries(CONFIG.quotas)) picked.push(...shuffle(byCat[cat] || []).slice(0, n));
+  for (const [cat, n] of Object.entries(CONFIG.quotas)) picked.push(...drawWeighted(byCat[cat] || [], n));
   // top up if a category is short on questions
   const rest = shuffle(BANK.filter((q) => !picked.includes(q)));
   while (picked.length < CONFIG.questions && rest.length) picked.push(rest.pop());
