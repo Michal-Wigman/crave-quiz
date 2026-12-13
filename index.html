@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן תפריט · קרייב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="logo" src="assets/logo.png" alt="CRAVE">
+  <span class="top-title">מבחן תפריט</span>
+</div></header>
+
+<main class="wrap">
+
+  <!-- start -->
+  <section id="start" class="screen">
+    <img class="big-logo" src="assets/logo.png" alt="CRAVE">
+    <h1>מבחן תפריט</h1>
+    <p class="lead">עברתם על התפריט? בואו נראה מה נשאר בראש.</p>
+    <ul class="rules">
+      <li><strong id="r-count">25</strong> שאלות אמריקאיות, כל פעם שאלות אחרות</li>
+      <li><strong id="r-secs">30</strong> שניות לכל שאלה</li>
+      <li>אין חזרה לשאלה קודמת</li>
+      <li>ציון עובר: <strong><bdi id="r-pass">80%</bdi></strong></li>
+    </ul>
+    <form id="start-form">
+      <label for="name">שם מלא</label>
+      <input id="name" type="text" autocomplete="name" required placeholder="למשל: נועה כהן">
+      <button class="btn" type="submit"><span>להתחיל את המבחן</span><span class="arrow">←</span></button>
+    </form>
+    <p class="err" id="load-err" hidden>לא הצלחנו לטעון את השאלות. נסו לרענן את העמוד.</p>
+  </section>
+
+  <!-- question -->
+  <section id="quiz" class="screen" hidden>
+    <div class="q-top">
+      <span id="q-num">שאלה 1 מתוך 25</span>
+      <span id="q-cat" class="q-cat"></span>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="timer" id="timer-wrap"><div class="track"><span id="timer"></span></div><b id="timer-num">30</b></div>
+    <img id="q-img" class="q-img" alt="" hidden>
+    <h2 id="q-text"></h2>
+    <div id="answers" class="answers"></div>
+    <p id="timeout" class="timeout" hidden>נגמר הזמן ⏱</p>
+  </section>
+
+  <!-- result -->
+  <section id="result" class="screen" hidden>
+    <div class="score-card" id="score-card">
+      <div class="score" id="score">0%</div>
+      <div class="verdict" id="verdict"></div>
+      <div class="score-sub" id="score-sub"></div>
+    </div>
+    <p class="sent" id="sent"></p>
+    <div id="review"></div>
+    <button class="btn" id="again" type="button"><span>למבחן חדש עם שאלות אחרות</span><span class="arrow">←</span></button>
+    <a class="btn ghost" id="to-menu" href="#"><span>חזרה לאתר הלמידה</span><span class="arrow">←</span></a>
+  </section>
+
+</main>
+<script src="quiz.js"></script>
+</body>
+</html>
