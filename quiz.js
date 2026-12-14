@@ -166,7 +166,7 @@ function finish() {
     passed,
     timeouts,
     durationSec: secs,
-    wrong: wrong.map(({ q, chosen }) => `${q.id}: ${q.q} (${chosen === null ? 'לא נענתה' : chosen})`),
+    wrong: wrong.map(({ q, chosen }) => `${q.q} | ענה/תה: ${chosen === null ? 'לא ענה/תה בזמן' : chosen} | התשובה הנכונה: ${q.correct}`),
   });
   show('result');
   window.scrollTo(0, 0);
