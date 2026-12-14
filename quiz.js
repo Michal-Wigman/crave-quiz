@@ -2,7 +2,7 @@
 const CONFIG = {
   questions: 25,        // questions per quiz
   seconds: 30,          // time per question
-  passPercent: 80,      // passing score
+  maxWrong: 3,          // pass = at most this many wrong (or unanswered) questions
   // how many questions to draw from each category (sums to `questions`)
   quotas: { munchies: 5, greens: 2, burgers: 5, king: 2, sandwiches: 3, desserts: 2, soft: 1, bar: 5 },
   // how likely each importance level is to be picked: 1 = central, 2 = medium, 3 = marginal
@@ -124,7 +124,7 @@ function finish() {
   const correct = total - wrong.length;
   const timeouts = state.answers.filter((a) => a.chosen === null).length;
   const pct = Math.round((correct / total) * 100);
-  const passed = pct >= CONFIG.passPercent;
+  const passed = wrong.length <= CONFIG.maxWrong;
   const secs = Math.round((new Date() - state.startedAt) / 1000);
 
   $('score').textContent = `${pct}%`;
@@ -184,7 +184,7 @@ function send(payload) {
 // ---------- init ----------
 $('r-count').textContent = CONFIG.questions;
 $('r-secs').textContent = CONFIG.seconds;
-$('r-pass').textContent = CONFIG.passPercent + '%';
+$('r-pass').textContent = CONFIG.maxWrong;
 $('to-menu').href = CONFIG.menuUrl;
 
 fetch('data/questions.json')
