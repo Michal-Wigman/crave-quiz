@@ -25,7 +25,7 @@ function doPost(e) {
     data.passed ? 'עבר ✓' : 'לא עבר',
     data.timeouts,
     duration,
-    (data.wrong || []).join('\n'),
+    (data.wrong || []).join('\n')
   ]);
   sheet.getRange(sheet.getLastRow(), 3).setNumberFormat('0%');
   notify_(data, name, duration);
@@ -49,7 +49,7 @@ function notify_(data, name, duration) {
     to: to,
     subject: 'מבחן תפריט: ' + name + ' – ' + data.score + '% (' + verdict + ')',
     htmlBody: html,
-    name: 'מבחן תפריט קרייב',
+    name: 'מבחן תפריט קרייב'
   });
 }
 
