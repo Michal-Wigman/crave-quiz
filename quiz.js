@@ -9,7 +9,7 @@ const CONFIG = {
   // (6 : 3 : 1 ≈ 60% central, 30% medium, 10% marginal)
   levelWeights: { 1: 6, 2: 3, 3: 1 },
   // Google Apps Script web-app URL that writes results to the Google Sheet ('' = results are not sent)
-  resultsUrl: 'https://script.google.com/macros/s/AKfycbyHYn0ZrAHXNhXHxb5_e9bSWM7uupxIIQDH6o3p7YG-u4uYdiqU7KVHU6GHaWa3GTvD/exec',
+  resultsUrl: 'https://script.google.com/macros/s/AKfycbxWQiHtmV7bGZ7dAHKDfz6ehH3C0tzOdD93_yEbCpfM33K1Od-zLd28tpVuNv_oL9N8/exec',
   menuUrl: 'https://michal-wigman.github.io/crave-menu/',
 };
 
